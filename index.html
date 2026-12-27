@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliza AIOU Help Desk</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f7f7f2;color:#222}
+.topstrip{background:#c9a227;color:#063d24;text-align:center;padding:8px;font-weight:bold}
+.topstrip a{color:#063d24;text-decoration:none;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+header{background:#063d24;color:#fff;display:flex;align-items:center;gap:12px;padding:14px}
+.logo{width:52px;height:52px;border-radius:50%;background:#c9a227;color:#063d24;
+display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;flex-shrink:0}
+header h1{font-size:21px;letter-spacing:.5px}
+header p{font-size:12px;color:#e8d98a}
+.headbtns{margin-left:auto;display:flex;gap:8px}
+.yt{background:red;color:#fff;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:bold}
+.menubtn{background:#c9a227;color:#063d24;border:none;padding:9px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
+#sideMenu{position:fixed;top:0;right:-290px;width:280px;height:100%;background:#fff;z-index:50;
+transition:right .35s;box-shadow:-3px 0 15px rgba(0,0,0,.25);overflow-y:auto}
+#sideMenu.open{right:0}
+#sideMenu .menuhead{background:#063d24;color:#fff;padding:16px;font-size:19px;font-weight:bold;
+display:flex;justify-content:space-between}
+#sideMenu .menuhead span{cursor:pointer}
+#sideMenu a,#sideMenu button{display:flex;justify-content:space-between;width:100%;text-align:left;
+background:#fff;border:none;border-bottom:1px solid #eee;padding:15px 16px;font-size:15px;
+color:#222;text-decoration:none;cursor:pointer}
+#sideMenu a:hover,#sideMenu button:hover{background:#eef6f0}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:49}
+section{display:none;max-width:920px;margin:auto;padding:20px 15px 90px;animation:slide .4s ease}
+section.active{display:block}
+@keyframes slide{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+h2{color:#063d24;border-bottom:3px solid #c9a227;padding-bottom:7px;margin-bottom:14px}
+h3{color:#063d24;margin:16px 0 8px}
+.programs{display:flex;flex-wrap:wrap;gap:8px}
+.programs span{background:#063d24;color:#fff;padding:8px 15px;border-radius:20px;font-weight:bold}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.links a{background:#eef6f0;border:2px solid #063d24;color:#063d24;text-decoration:none;
+padding:15px;border-radius:12px;font-weight:bold;text-align:center}
+.links a:hover{background:#063d24;color:#fff}
+.faq{background:#fff;border-radius:10px;margin:8px 0;padding:13px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.faq p{display:none;margin-top:8px;color:#444}
+.faq.open p{display:block}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.photos img{width:100%;height:190px;object-fit:cover;border-radius:12px;cursor:pointer;
+opacity:0;animation:photoIn .6s forwards;transition:transform .3s}
+.photos img:hover{transform:scale(1.04)}
+@keyframes photoIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.price{font-size:19px;font-weight:bold;color:#063d24;margin-top:22px}
+.order{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;
+padding:14px;border-radius:12px;font-weight:bold;font-size:16px;margin:12px 0 30px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 9px rgba(37,211,102,0)}}
+select,input{width:100%;padding:12px;margin:8px 0;border:1px solid #bbb;border-radius:10px;font-size:15px}
+.btn{width:100%;background:#063d24;color:#fff;border:none;padding:13px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.guess{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.guess div{background:#eef6f0;border:2px solid #c9a227;border-radius:14px;padding:18px;text-align:center}
+.guess b{font-size:24px;color:#063d24;display:block;margin-bottom:10px}
+.guess a{display:block;background:#063d24;color:#fff;text-decoration:none;padding:11px;border-radius:9px;font-weight:bold}
+.linkbtn{display:block;background:#eef6f0;color:#063d24;text-decoration:none;padding:14px;border-radius:11px;margin:9px 0;font-weight:bold}
+.stars{font-size:34px;color:#ccc;cursor:pointer;text-align:center}
+.stars span.on{color:#c9a227}
+.wafloat{position:fixed;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;
+background:#25D366;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;
+text-decoration:none;z-index:40;animation:pulse 1.4s infinite}
+#bigPhoto{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center}
+#bigPhoto img{max-width:95%;max-height:92%;border-radius:10px}
+footer{background:#063d24;color:#fff;text-align:center;padding:18px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="topstrip"><a href="https://whatsapp.com/channel/0029VbE1lroFnSz4p9P8oG2x" target="_blank">📢 Join WhatsApp Channel for Daily AIOU Updates</a></div>
+
+<header>
+<div class="logo">A</div>
+<div><h1>ALIZA AIOU HELP DESK</h1><p>Allama Iqbal Open University</p></div>
+<div class="headbtns">
+<a class="yt" href="https://youtube.com/@alizaaiouhelpdesk?si=Hbtu9jkL5IVXHTmu" target="_blank">▶ YouTube</a>
+<button class="menubtn" onclick="openMenu()">☰ Menu</button>
+</div>
+</header>
+
+<div id="overlay" onclick="closeMenu()"></div>
+<div id="sideMenu">
+<div class="menuhead">Menu <span onclick="closeMenu()">✕</span></div>
+<button onclick="showTab('home')"><span>🏠 Home</span><span>گھر</span></button>
+<button onclick="showTab('about')"><span>👤 About Us</span><span>ہمارے بارے میں</span></button>
+<button onclick="showTab('assignments')"><span>📝 Assignments</span><span>اسائنمنٹس</span></button>
+<button onclick="showTab('marks')"><span>📊 Marks Checker</span><span>نمبر چیک کریں</span></button>
+<button onclick="showTab('guess')"><span>📄 Guess Papers</span><span>گیس پیپرز</span></button>
+<button onclick="showTab('contact')"><span>📞 Contact Us</span><span>رابطہ کریں</span></button>
+<a href="https://www.aiou.edu.pk/cms-continuing-students" target="_blank"><span>🎓 CMS Portal</span><span>سی ایم ایس</span></a>
+<a href="https://aaghi.aiou.edu.pk/" target="_blank"><span>💻 Aaghi LMS</span><span>آگہی</span></a>
+<a href="https://www.aiou.edu.pk/Books%20Soft.asp" target="_blank"><span>📚 Books Download</span><span>کتابیں</span></a>
+<a href="https://result.aiou.edu.pk/" target="_blank"><span>🏆 Result</span><span>رزلٹ</span></a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome Students</h2>
+<p>Student Guidance, AIOU Services aur Latest Updates, sab ek hi jagah.</p>
+<h3>Programs</h3>
+<div class="programs"><span>Matric</span><span>B.A</span><span>BS</span><span>MSc</span><span>B.Ed</span></div>
+</div>
+
+<div class="card">
+<h2>AIOU Official Links</h2>
+<div class="links">
+<a href="https://www.aiou.edu.pk/cms-continuing-students" target="_blank">🎓 CMS for Continuing Students</a>
+<a href="https://www.aiou.edu.pk/prospectus" target="_blank">📖 Prospectus</a>
+<a href="https://www.aiou.edu.pk/oas-fresh-admission" target="_blank">🆕 Fresh Admission</a>
+<a href="https://www.aiou.edu.pk/contact-us" target="_blank">📞 AIOU Contact List</a>
+<a href="https://www.aiou.edu.pk/assignment-schedule" target="_blank">🗓️ Assignment Schedule</a>
+<a href="https://www.aiou.edu.pk/assignments-qp" target="_blank">❓ Assignment Question Paper</a>
+<a href="https://dts.aiou.edu.pk/" target="_blank">✅ Verification Case ID</a>
+<a href="https://aaghi.aiou.edu.pk/" target="_blank">💻 Aaghi LMS</a>
+<a href="https://www.aiou.edu.pk/Books%20Soft.asp" target="_blank">📚 Books Download</a>
+<a href="https://result.aiou.edu.pk/" target="_blank">🏆 Result</a>
+</div>
+</div>
+
+<div class="card">
+<h2>Q And As / FAQs</h2>
+<div class="faq" onclick="this.classList.toggle('open')"><b>1. Assignment kaisay order karoon?</b><p>Menu se Assignments kholo, Order Now dabao, seedha WhatsApp pe message aa jayega.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>2. Handwritten assignment ki price?</b><p>Rs 500</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>3. Typed assignment ki price?</b><p>Rs 400</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>4. Quiz ki price?</b><p>Rs 200</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>5. Workshop ki price?</b><p>Rs 300</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>6. Guess paper free hai?</b><p>Han, Guess Papers se free PDF download kar saktay ho.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>7. Marks kaisay check karoon?</b><p>Marks Checker me program select karke Student ID likho.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>8. Konsay programs ki help milti hai?</b><p>Matric, B.A, BS, MSc aur B.Ed.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>9. Updates kahan milengi?</b><p>WhatsApp Channel aur YouTube Channel pe.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>10. Assignment kitnay din me milay gi?</b><p>Order ke waqt WhatsApp pe time confirm kar diya jata hai.</p></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="card">
+<h2>About Us</h2>
+<h3>Aliza Fatima</h3>
+<p>Student Guidance: AIOU students ko admission, assignments, quiz, workshop aur exams ke baray me sahi aur asaan guidance di jati hai.</p><br>
+<p>AIOU Services: Handwritten assignments, typed assignments, quiz aur workshop ki services di jati hain.</p><br>
+<p>Latest Updates: AIOU ki har nayi update, date sheet aur result ki khabar sab se pehle yahan aur hamaray channels pe milti hai.</p>
+</div>
+</section>
+
+<!-- ASSIGNMENTS -->
+<section id="assignments">
+<div class="card">
+<h2>Assignments</h2>
+
+<p class="price">Handwritten Assignment - Rs 500</p>
+<div class="photos">
+<img src="Handwrittenassignment.1.jpeg" onclick="big(this)">
+<img src="Handwrittenassignment2.jpg.jpeg" onclick="big(this)">
+<img src="Handwrittenassignment3.jpg" onclick="big(this)">
+</div>
+<a class="order" target="_blank" href="https://wa.me/923290823088?text=Assalam%20o%20Alaikum,%20mujhe%20Handwritten%20Assignment%20chahiye%20(Rs%20500)">Order Now on WhatsApp</a>
+
+<p class="price">Typed Assignment - Rs 400</p>
+<div class="photos">
+<img src="Typedassigment1.jpg.jpeg" onclick="big(this)">
+<img src="TypedAssignment2.jpg.jpeg" onclick="big(this)">
+<img src="TypedAssignment3.jpg.jpeg" onclick="big(this)">
+<img src="typedassignment4.png" onclick="big(this)">
+<img src="typedassignment5.png" onclick="big(this)">
+</div>
+<a class="order" target="_blank" href="https://wa.me/923290823088?text=Assalam%20o%20Alaikum,%20mujhe%20Typed%20Assignment%20chahiye%20(Rs%20400)">Order Now on WhatsApp</a>
+
+<p class="price">Quiz - Rs 200</p>
+<div class="photos">
+<img src="Quiz1.jpg.jpeg" onclick="big(this)">
+<img src="Quiz2.jpg.jpeg" onclick="big(this)">
+<img src="Quiz3.jpg.PNG" onclick="big(this)">
+</div>
+<a class="order" target="_blank" href="https://wa.me/923290823088?text=Assalam%20o%20Alaikum,%20mujhe%20Quiz%20chahiye%20(Rs%20200)">Order Now on WhatsApp</a>
+
+<p class="price">Workshop - Rs 300</p>
+<a class="order" target="_blank" href="https://wa.me/923290823088?text=Assalam%20o%20Alaikum,%20mujhe%20Workshop%20chahiye%20(Rs%20300)">Order Now on WhatsApp</a>
+</div>
+</section>
+
+<!-- MARKS CHECKER -->
+<section id="marks">
+<div class="card">
+<h2>Marks Checker</h2>
+<select id="program"><option>Matric</option><option>B.A</option><option>BS</option><option>MSc</option><option>B.Ed</option></select>
+<input id="studentId" placeholder="Apni Student ID likho">
+<button class="btn" onclick="checkMarks()">Check Marks</button>
+<p id="marksMsg" style="margin-top:10px"></p>
+</div>
+<div class="card">
+<h2>CGPA Calculator</h2>
+<p>Har subject ke marks comma laga ke likho. Misal: 80,75,90,65</p>
+<input id="cgpaMarks" placeholder="80,75,90,65">
+<button class="btn" onclick="calcCGPA()">Calculate CGPA</button>
+<p id="cgpaResult" style="margin-top:10px;font-weight:bold"></p>
+</div>
+</section>
+
+<!-- GUESS PAPERS -->
+<section id="guess">
+<div class="card">
+<h2>Guess Papers</h2>
+<div class="guess">
+<div><b>419</b><a href="https://drive.google.com/file/d/14zjwBRdxGJ3nKdzcLrwiCaKurlmlkNik/view?usp=drivesdk" target="_blank">View / Download PDF</a></div>
+<div><b>472</b><a href="https://drive.google.com/file/d/16l0bMcpEEpYfRzvCr9bmrfPZjMrEkRBP/view?usp=drivesdk" target="_blank">View / Download PDF</a></div>
+<div><b>1423</b><a href="https://drive.google.com/file/d/19QL7YD7ovuy-0mb0gFi2lLPdu0VDWPki/view?usp=drivesdk" target="_blank">View / Download PDF</a></div>
+<div><b>3003</b><a href="https://drive.google.com/file/d/1NbwTjHHj17yucDE9D4GPuGbKdlMmcxxy/view?usp=drivesdk" target="_blank">View / Download PDF</a></div>
+<div><b>470</b><a href="https://drive.google.com/file/d/1GXrKXJqYihIJCXvWpeSU3kv-Bjj8LA9O/view?usp=drivesdk" target="_blank">View / Download PDF</a></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="card">
+<h2>Contact Us</h2>
+<a class="linkbtn" href="https://whatsapp.com/channel/0029VbE1lroFnSz4p9P8oG2x" target="_blank">📢 WhatsApp Channel Join Karo</a>
+<a class="linkbtn" href="https://youtube.com/@alizaaiouhelpdesk?si=Hbtu9jkL5IVXHTmu" target="_blank">▶ YouTube Channel Subscribe Karo</a>
+<h3 style="text-align:center">Rate Us</h3>
+<div class="stars"><span onclick="rate(1)">★</span><span onclick="rate(2)">★</span><span onclick="rate(3)">★</span><span onclick="rate(4)">★</span><span onclick="rate(5)">★</span></div>
+<p id="rateMsg" style="text-align:center"></p>
+</div>
+</section>
+
+<a class="wafloat" href="https://whatsapp.com/channel/0029VbE1lroFnSz4p9P8oG2x" target="_blank">💬</a>
+<div id="bigPhoto" onclick="this.style.display='none'"><img id="bigImg"></div>
+<footer>Aliza AIOU Help Desk | Student Guidance, AIOU Services, Latest Updates</footer>
+
+<script>
+function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('overlay').style.display='block';}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('overlay').style.display='none';}
+function showTab(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+closeMenu();window.scrollTo(0,0);
+}
+function big(img){document.getElementById('bigImg').src=img.src;document.getElementById('bigPhoto').style.display='flex';}
+function checkMarks(){
+let id=document.getElementById('studentId').value.trim();
+let p=document.getElementById('program').value;
+if(!id){document.getElementById('marksMsg').innerText='Pehle Student ID likho';return;}
+document.getElementById('marksMsg').innerText=p+' ki ID '+id+' ka result khul raha hai, wahan apni ID likh ke marks dekho.';
+window.open('https://result.aiou.edu.pk/','_blank');
+}
+function calcCGPA(){
+let arr=document.getElementById('cgpaMarks').value.split(',').map(Number).filter(n=>n>0);
+if(!arr.length){document.getElementById('cgpaResult').innerText='Pehle marks likho';return;}
+let avg=arr.reduce((a,b)=>a+b,0)/arr.length;
+document.getElementById('cgpaResult').innerText='Average: '+avg.toFixed(1)+'% | CGPA: '+(avg/100*4).toFixed(2)+' / 4.00';
+}
+function rate(n){
+document.querySelectorAll('.stars span').forEach((s,i)=>s.classList.toggle('on',i<n));
+document.getElementById('rateMsg').innerText='Shukriya! Tumne '+n+' star diye ⭐';
+}
+</script>
+</body>
+</html>
